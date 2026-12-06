@@ -6,6 +6,7 @@ urlpatterns = [
     path('', include('apps.usuarios.urls')),
     path('', include('apps.principal.urls')),
     path('', include('apps.academico.urls')),
+    path('', include('apps.academico.urls_matriculas')),
     path('', include('apps.avisos.urls')),
 ]
 admin.site.site_header = 'Portal de Estudiantes · Administración'

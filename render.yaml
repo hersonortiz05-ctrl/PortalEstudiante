@@ -1,0 +1,18 @@
+# Blueprint opcional de Render. También se puede configurar a mano (ver docs/despliegue_render.md).
+# No contiene secretos: DATABASE_URL se escribe en el panel de Render (sync: false).
+services:
+  - type: web
+    name: portal-estudiantes
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_SSL_REQUIRE
+        value: "True"
+      - key: DATABASE_URL
+        sync: false

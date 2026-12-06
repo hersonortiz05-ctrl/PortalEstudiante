@@ -18,6 +18,12 @@ DEBUG = os.getenv("DEBUG", "False") == "True"
 ALLOWED_HOSTS = lista_desde_entorno("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = lista_desde_entorno("CSRF_TRUSTED_ORIGINS")
 
+# Render define RENDER_EXTERNAL_HOSTNAME automáticamente en cada servicio web.
+RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME", "")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
+
 # --- Aplicaciones ---
 INSTALLED_APPS = [
     "django.contrib.admin",
