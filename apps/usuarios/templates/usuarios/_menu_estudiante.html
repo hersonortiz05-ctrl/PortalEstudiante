@@ -1,0 +1,5 @@
+<nav class="navbar" aria-label="Mi espacio">
+    <a href="{% url 'perfil' %}"{% if request.resolver_match.url_name == 'perfil' %} aria-current="page"{% endif %}>Mi perfil</a>
+    <a href="{% url 'mis_materias' %}"{% if request.resolver_match.url_name == 'mis_materias' %} aria-current="page"{% endif %}>Mis materias</a>
+    <a href="{% url 'mis_calificaciones' %}"{% if request.resolver_match.url_name == 'mis_calificaciones' %} aria-current="page"{% endif %}>Mis calificaciones</a>
+</nav>
