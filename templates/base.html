@@ -7,6 +7,7 @@
     <title>{% block title %}Campus · Portal de Estudiantes{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     {% block extra_css %}{% endblock %}
+    <script src="{% static 'js/menu.js' %}"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -14,12 +15,22 @@
     <div class="container navbar">
         <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">c.</span><span>campus<small>PORTAL DE ESTUDIANTES</small></span></a>
         {% if user.is_authenticated %}
-        <nav class="navbar" aria-label="Navegación principal">
-            <a href="{% url 'dashboard' %}">Inicio</a>
+        <button type="button" class="btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-principal">Menú</button>
+        <nav id="menu-principal" class="nav-main" aria-label="Navegación principal">
+            {% include 'partials/nav_link.html' with url_name='dashboard' texto='Inicio' %}
             {% if user|es_administrador %}
-            <a href="{% url 'carrera_lista' %}">Carreras</a>
-            <a href="{% url 'periodo_lista' %}">Períodos</a>
-            <a href="{% url 'curso_lista' %}">Cursos</a>
+            {% include 'partials/nav_link.html' with url_name='estudiante_lista' texto='Estudiantes' %}
+            {% include 'partials/nav_link.html' with url_name='carrera_lista' texto='Carreras' %}
+            {% include 'partials/nav_link.html' with url_name='periodo_lista' texto='Períodos' %}
+            {% include 'partials/nav_link.html' with url_name='curso_lista' texto='Cursos' %}
+            {% include 'partials/nav_link.html' with url_name='matricula_lista' texto='Matrículas' %}
+            {% include 'partials/nav_link.html' with url_name='calificacion_lista' texto='Calificaciones' %}
+            {% include 'partials/nav_link.html' with url_name='aviso_lista' texto='Avisos' %}
+            {% elif user|es_estudiante %}
+            {% include 'partials/nav_link.html' with url_name='perfil' texto='Mi perfil' %}
+            {% include 'partials/nav_link.html' with url_name='mis_materias' texto='Mis materias' %}
+            {% include 'partials/nav_link.html' with url_name='mis_calificaciones' texto='Mis calificaciones' %}
+            {% include 'partials/nav_link.html' with url_name='avisos_lista' texto='Avisos' %}
             {% endif %}
         </nav>
         <div class="navbar account">

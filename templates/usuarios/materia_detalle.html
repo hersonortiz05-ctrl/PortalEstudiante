@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ matricula.curso.nombre }} · Campus{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">{{ matricula.curso.codigo }} · {{ matricula.periodo }}</p>
+    <h1>{{ matricula.curso.nombre }}</h1>
+</div>
+<div class="grid grid--two">
+    <section class="card" aria-labelledby="titulo-descripcion">
+        <h2 id="titulo-descripcion">Descripción</h2>
+        <div class="prose"><p>{{ matricula.curso.descripcion|default:"Este curso todavía no tiene descripción." }}</p></div>
+        <p class="muted">Matriculada el {{ matricula.fecha_registro|date:"d/m/Y" }}.</p>
+    </section>
+    <section class="card" aria-labelledby="titulo-calificacion">
+        <h2 id="titulo-calificacion">Calificación</h2>
+        {% if calificacion %}
+        <p class="grade">{{ calificacion.nota|stringformat:".2f" }} <small>/ 100</small></p>
+        {% if calificacion.observacion %}<p class="muted">{{ calificacion.observacion }}</p>{% endif %}
+        {% else %}
+        <p class="empty">Todavía no tenés calificación en esta materia.</p>
+        {% endif %}
+    </section>
+</div>
+<div class="actions"><a class="btn" href="{% url 'mis_materias' %}">Volver a mis materias</a></div>
+{% endblock %}

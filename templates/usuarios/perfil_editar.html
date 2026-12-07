@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Editar contacto · Campus{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">MI PERFIL</p>
+    <h1>Editar datos de contacto</h1>
+    <p class="muted">{{ estudiante.carrera }} · {{ estudiante.codigo }}. Estos dos datos no se pueden cambiar desde aquí.</p>
+</div>
+<form method="post" class="card">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="message message--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for campo in form %}
+    <div class="form-group">
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% if campo.help_text %}<div class="helptext">{{ campo.help_text }}</div>{% endif %}
+        {{ campo.errors }}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+        <button class="btn btn--primary">Guardar cambios</button>
+        <a class="btn" href="{% url 'perfil' %}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Mis calificaciones · Campus{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">MI RENDIMIENTO</p><h1>Mis calificaciones</h1></div>
+<section class="grid grid--two" aria-label="Resumen de calificaciones">
+    <article class="card stat"><p>Promedio</p><strong>{% if promedio is not None %}{{ promedio|stringformat:".2f" }}{% else %}—{% endif %}</strong></article>
+    <article class="card stat"><p>Notas registradas</p><strong>{{ total_notas }}</strong></article>
+</section>
+<form method="get" class="card filters section" aria-label="Filtrar por período">
+    <div class="form-group">
+        <label for="periodo">Período</label>
+        <select id="periodo" name="periodo">
+            <option value="">Todos los períodos</option>
+            {% for periodo in periodos %}<option value="{{ periodo.pk }}"{% if periodo.pk == periodo_elegido %} selected{% endif %}>{{ periodo }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="actions">
+        <button class="btn btn--primary">Aplicar</button>
+        <a class="btn" href="{% url 'mis_calificaciones' %}">Limpiar</a>
+    </div>
+</form>
+<div class="table-container">
+    <table class="table">
+        <caption class="sr-only">Calificaciones por materia</caption>
+        <thead><tr><th scope="col">Materia</th><th scope="col">Período</th><th scope="col">Nota</th><th scope="col">Observación</th></tr></thead>
+        <tbody>
+        {% for matricula in matriculas %}
+            <tr>
+                <td><a href="{% url 'materia_detalle' matricula.pk %}">{{ matricula.curso }}</a></td>
+                <td>{{ matricula.periodo }}</td>
+                <td>{% if matricula.calificacion %}<strong>{{ matricula.calificacion.nota|stringformat:".2f" }}</strong>{% else %}<span class="badge badge--muted">Sin nota</span>{% endif %}</td>
+                <td>{% if matricula.calificacion.observacion %}{{ matricula.calificacion.observacion }}{% else %}—{% endif %}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="empty">{% if periodo_elegido %}No hay materias en ese período.{% else %}Todavía no tenés materias matriculadas.{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'partials/paginacion.html' %}
+{% endblock %}
