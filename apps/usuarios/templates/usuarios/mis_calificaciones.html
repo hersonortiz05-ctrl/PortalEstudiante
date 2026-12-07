@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Mis calificaciones · Campus{% endblock %}
+{% block content %}
+{% include 'usuarios/_menu_estudiante.html' %}
+<div class="page-heading">
+    <p class="eyebrow">MI RENDIMIENTO</p>
+    <h1>Mis calificaciones</h1>
+</div>
+<section class="grid grid--two" aria-label="Resumen">
+    <article class="card stat"><p>Promedio</p><strong>{% if promedio is not None %}{{ promedio|stringformat:".2f" }}{% else %}—{% endif %}</strong></article>
+    <article class="card stat"><p>Notas registradas</p><strong>{{ total_notas }}</strong></article>
+</section>
+<form method="get" class="card section" aria-label="Filtrar por período">
+    <div class="form-group">
+        <label for="periodo">Período</label>
+        <select id="periodo" name="periodo">
+            <option value="">Todos los períodos</option>
+            {% for periodo in periodos %}<option value="{{ periodo.pk }}"{% if periodo.pk == periodo_elegido %} selected{% endif %}>{{ periodo }}</option>{% endfor %}
+        </select>
+    </div>
+    <button class="btn btn--primary">Aplicar</button>
+    <a class="btn" href="{% url 'mis_calificaciones' %}">Limpiar</a>
+</form>
+<div class="table-container">
+    <table class="table">
+        <thead><tr><th>Materia</th><th>Período</th><th>Nota</th><th>Observación</th></tr></thead>
+        <tbody>
+        {% for matricula in matriculas %}
+            <tr>
+                <td><a href="{% url 'materia_detalle' matricula.pk %}">{{ matricula.curso }}</a></td>
+                <td>{{ matricula.periodo }}</td>
+                <td>{% if matricula.calificacion %}{{ matricula.calificacion.nota|stringformat:".2f" }}{% else %}Sin nota{% endif %}</td>
+                <td>{% if matricula.calificacion.observacion %}{{ matricula.calificacion.observacion }}{% else %}—{% endif %}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="empty">{% if periodo_elegido %}No hay materias en ese período.{% else %}Todavía no tenés materias matriculadas.{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% if is_paginated %}
+<nav class="navbar" aria-label="Paginación">
+    {% if page_obj.has_previous %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
