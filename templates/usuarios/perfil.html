@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Mi perfil · Campus{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">MI PERFIL</p><h1>{{ usuario.get_full_name|default:usuario.username }}</h1></div>
+{% if estudiante %}
+<section class="card">
+    <dl class="detail-list">
+        <dt>Usuario</dt><dd>{{ usuario.username }}</dd>
+        <dt>Correo</dt><dd>{{ usuario.email|default:"No registrado" }}</dd>
+        <dt>Número de cuenta</dt><dd>{{ estudiante.codigo }}</dd>
+        <dt>Carrera</dt><dd>{{ estudiante.carrera }}</dd>
+        <dt>Teléfono</dt><dd>{{ estudiante.telefono|default:"No registrado" }}</dd>
+        <dt>Dirección</dt><dd>{{ estudiante.direccion|default:"No registrada" }}</dd>
+    </dl>
+    <p class="muted">La carrera y el número de cuenta los administra administración. Podés actualizar tu teléfono y tu dirección.</p>
+    <a class="btn btn--primary" href="{% url 'perfil_editar' %}">Editar datos de contacto</a>
+</section>
+{% else %}
+<p class="message message--info" role="status">Tu cuenta aún no tiene un perfil de estudiante vinculado. Contactá a administración.</p>
+{% endif %}
+{% endblock %}
