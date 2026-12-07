@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -13,7 +14,9 @@ def lista_desde_entorno(nombre):
 
 
 # --- Seguridad y entorno ---
-SECRET_KEY = os.environ["SECRET_KEY"]
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("Configurá SECRET_KEY en el entorno (.env o panel de Render).")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 ALLOWED_HOSTS = lista_desde_entorno("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = lista_desde_entorno("CSRF_TRUSTED_ORIGINS")
@@ -70,7 +73,6 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
 # --- PostgreSQL obligatorio: no hay sustitución por SQLite ---
-from django.core.exceptions import ImproperlyConfigured
 DATABASE_URL = os.getenv("DATABASE_URL", "")
 if not DATABASE_URL.startswith(("postgresql://", "postgres://")):
     raise ImproperlyConfigured("Configurá DATABASE_URL con una conexión PostgreSQL.")
@@ -113,11 +115,26 @@ LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
 
 # --- Producción (DEBUG=False) ---
+# La comprobación de salud de Render llega sin HTTPS: esa ruta no se redirige.
+SECURE_REDIRECT_EXEMPT = [r"^salud/$"]
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # HSTS: una hora por defecto. Subir a 31536000 (un año) cuando el sitio esté estable.
+    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "3600"))
+
+# --- Registros (Render muestra la salida estándar) ---
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"simple": {"format": "{levelname} {asctime} {name} {message}", "style": "{"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "simple"}},
+    "root": {"handlers": ["console"], "level": os.getenv("LOG_LEVEL", "INFO")},
+    "loggers": {"django.request": {"handlers": ["console"], "level": "WARNING", "propagate": False}},
+}
+
 # Clases compartidas definidas en el contrato visual de Paola.
 from django.contrib.messages import constants as message_constants
 MESSAGE_TAGS = {
