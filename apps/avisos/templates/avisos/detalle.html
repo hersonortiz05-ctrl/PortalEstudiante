@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ aviso.titulo }} · Campus{% endblock %}
+{% block content %}
+<nav class="navbar" aria-label="Avisos">
+    <a href="{% url 'dashboard' %}">Inicio</a>
+    <a href="{% url 'avisos_lista' %}">Avisos</a>
+</nav>
+<div class="page-heading">
+    <p class="eyebrow">{% if aviso.curso %}{{ aviso.curso }}{% else %}AVISO GENERAL{% endif %}</p>
+    <h1>{{ aviso.titulo }}</h1>
+    <p class="muted">Publicado el {{ aviso.fecha_publicacion|date:"d/m/Y" }}{% if aviso.fecha_fin %} · Vigente hasta el {{ aviso.fecha_fin|date:"d/m/Y" }}{% endif %}</p>
+</div>
+<article class="card section">
+    {{ aviso.contenido|linebreaks }}
+</article>
+<a class="btn" href="{% url 'avisos_lista' %}">Volver a los avisos</a>
+{% endblock %}
