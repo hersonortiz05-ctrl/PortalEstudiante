@@ -23,6 +23,28 @@
         {% include 'partials/boton_ruta.html' with url_name='aviso_lista' texto='Avisos' %}
     </div>
 </section>
+{% if avisos_recientes is not None %}
+<section class="card section" aria-labelledby="titulo-avisos">
+    <div class="section-head"><h2 id="titulo-avisos">Avisos vigentes recientes</h2>{% include 'partials/boton_ruta.html' with url_name='aviso_lista' texto='Ver todos los avisos' %}</div>
+    <div class="grid grid--two">
+    {% for aviso in avisos_recientes %}<article class="course-card"><span class="badge">{% if aviso.curso %}{{ aviso.curso.codigo }}{% else %}General{% endif %}</span><h3>{{ aviso.titulo }}</h3><p class="muted">Publicado el {{ aviso.fecha_publicacion|date:"d/m/Y" }}</p></article>{% empty %}<p class="empty">No hay avisos vigentes.</p>{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% if ultimas_matriculas is not None %}
+<section class="card section" aria-labelledby="titulo-matriculas">
+    <div class="section-head"><h2 id="titulo-matriculas">Últimas matrículas</h2>{% include 'partials/boton_ruta.html' with url_name='matricula_lista' texto='Ver todas las matrículas' %}</div>
+    <div class="table-container">
+        <table class="table">
+            <caption class="sr-only">Últimas matrículas registradas</caption>
+            <thead><tr><th scope="col">Estudiante</th><th scope="col">Curso</th><th scope="col">Período</th></tr></thead>
+            <tbody>
+            {% for matricula in ultimas_matriculas %}<tr><td>{{ matricula.estudiante }}</td><td>{{ matricula.curso }}</td><td>{{ matricula.periodo }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">Todavía no hay matrículas.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
 {% else %}
 <section class="grid grid--two" aria-label="Mi resumen">
     <article class="card stat"><p>Materias matriculadas</p><strong>{{ total_materias|default:"0" }}</strong></article>
@@ -42,5 +64,27 @@
     {% for matricula in matriculas %}<article class="course-card"><span class="badge">{{ matricula.curso.codigo }}</span><h3>{{ matricula.curso.nombre }}</h3><p class="muted">{{ matricula.periodo }}</p></article>{% empty %}<p class="empty">Todavía no tenés materias matriculadas.</p>{% endfor %}
     </div>
 </section>
+{% if avisos_recientes is not None %}
+<section class="card section" aria-labelledby="titulo-avisos">
+    <div class="section-head"><h2 id="titulo-avisos">Avisos recientes</h2>{% include 'partials/boton_ruta.html' with url_name='avisos_lista' texto='Ver todos los avisos' %}</div>
+    <div class="grid grid--two">
+    {% for aviso in avisos_recientes %}<article class="course-card"><span class="badge">{% if aviso.curso %}{{ aviso.curso.codigo }}{% else %}General{% endif %}</span><h3><a href="{% url 'aviso_detalle' aviso.pk %}">{{ aviso.titulo }}</a></h3><p class="muted">Publicado el {{ aviso.fecha_publicacion|date:"d/m/Y" }}</p></article>{% empty %}<p class="empty">No hay avisos vigentes por ahora.</p>{% endfor %}
+    </div>
+</section>
+{% endif %}
+{% if ultimas_notas is not None %}
+<section class="card section" aria-labelledby="titulo-notas">
+    <div class="section-head"><h2 id="titulo-notas">Mis últimas notas</h2>{% include 'partials/boton_ruta.html' with url_name='mis_calificaciones' texto='Ver todas mis calificaciones' %}</div>
+    <div class="table-container">
+        <table class="table">
+            <caption class="sr-only">Últimas calificaciones registradas</caption>
+            <thead><tr><th scope="col">Materia</th><th scope="col">Período</th><th scope="col">Nota</th></tr></thead>
+            <tbody>
+            {% for registro in ultimas_notas %}<tr><td><a href="{% url 'materia_detalle' registro.matricula.pk %}">{{ registro.matricula.curso }}</a></td><td>{{ registro.matricula.periodo }}</td><td><strong>{{ registro.nota|stringformat:".2f" }}</strong></td></tr>{% empty %}<tr><td colspan="3" class="empty">Todavía no tenés notas registradas.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
 {% endif %}
 {% endblock %}

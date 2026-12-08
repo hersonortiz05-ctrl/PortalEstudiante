@@ -172,3 +172,10 @@ textarea { min-height: 110px; }
 @media (prefers-reduced-motion: reduce) {
     * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* ===== Ajustes del Sprint 2 ===== */
+.account a { font-weight: 600; text-decoration: none; }
+.account a:hover { text-decoration: underline; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
+.section-head h2 { margin: 0; }
+.course-card h3 a { color: var(--color-ink); }

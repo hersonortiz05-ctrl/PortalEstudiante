@@ -13,7 +13,10 @@
         <dt>Dirección</dt><dd>{{ estudiante.direccion|default:"No registrada" }}</dd>
     </dl>
     <p class="muted">La carrera y el número de cuenta los administra administración. Podés actualizar tu teléfono y tu dirección.</p>
-    <a class="btn btn--primary" href="{% url 'perfil_editar' %}">Editar datos de contacto</a>
+    <div class="actions">
+        <a class="btn btn--primary" href="{% url 'perfil_editar' %}">Editar datos de contacto</a>
+        {% include 'partials/boton_ruta.html' with url_name='contrasena_cambiar' texto='Cambiar contraseña' %}
+    </div>
 </section>
 {% else %}
 <p class="message message--info" role="status">Tu cuenta aún no tiene un perfil de estudiante vinculado. Contactá a administración.</p>
