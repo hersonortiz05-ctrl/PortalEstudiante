@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error del servidor · Campus</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<main class="container main">
+    <div class="page-heading">
+        <p class="eyebrow">ERROR 500</p>
+        <h1>Algo salió mal de nuestro lado</h1>
+        <p class="muted">Ocurrió un problema inesperado. Ya quedó registrado para que el equipo lo revise.</p>
+    </div>
+    <section class="card">
+        <p>Podés intentar de nuevo en unos minutos. Tus datos no se perdieron.</p>
+        <div class="actions"><a class="btn btn--primary" href="/">Volver al inicio</a></div>
+    </section>
+</main>
+</body>
+</html>
