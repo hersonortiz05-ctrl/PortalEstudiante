@@ -1,5 +1,7 @@
-# Blueprint opcional de Render. También se puede configurar a mano (ver docs/despliegue_render.md).
-# No contiene secretos: DATABASE_URL se escribe en el panel de Render (sync: false).
+# Blueprint opcional de Render. También se puede configurar a mano en el panel.
+# No contiene secretos: los valores con "sync: false" se escriben en el panel de Render.
+# Variables opcionales que se agregan en el panel cuando hacen falta: ADMIN_EMAIL, DEMO_PASSWORD,
+# SECURE_HSTS_SECONDS, LOG_LEVEL.
 services:
   - type: web
     name: portal-estudiantes
@@ -7,12 +9,20 @@ services:
     plan: free
     buildCommand: bash build.sh
     startCommand: gunicorn config.wsgi:application
+    healthCheckPath: /salud/
     envVars:
+      # Mínimo 50 caracteres: python -c "import secrets; print(secrets.token_urlsafe(50))"
       - key: SECRET_KEY
-        generateValue: true
+        sync: false
       - key: DEBUG
         value: "False"
       - key: DATABASE_SSL_REQUIRE
         value: "True"
       - key: DATABASE_URL
         sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CARGAR_DATOS_DEMO
+        value: "False"
