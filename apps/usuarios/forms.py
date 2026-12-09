@@ -1,7 +1,7 @@
 import re
 
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.core.exceptions import ValidationError
 
 from apps.academico.models import Estudiante
@@ -33,3 +33,23 @@ class PerfilContactoForm(forms.ModelForm):
 
     def clean_direccion(self):
         return self.cleaned_data.get('direccion', '').strip()
+
+
+class CambioContrasenaForm(PasswordChangeForm):
+    """Cambio de contraseña propio: exige la actual y aplica AUTH_PASSWORD_VALIDATORS a la nueva."""
+
+    error_messages = {
+        **PasswordChangeForm.error_messages,
+        'password_incorrect': 'La contraseña actual no es correcta. Revisala e intentá de nuevo.',
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        etiquetas = {
+            'old_password': ('Contraseña actual', 'current-password'),
+            'new_password1': ('Contraseña nueva', 'new-password'),
+            'new_password2': ('Confirmar contraseña nueva', 'new-password'),
+        }
+        for nombre, (etiqueta, autocompletar) in etiquetas.items():
+            self.fields[nombre].label = etiqueta
+            self.fields[nombre].widget.attrs['autocomplete'] = autocompletar

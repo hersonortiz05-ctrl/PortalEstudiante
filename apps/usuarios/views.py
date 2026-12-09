@@ -1,7 +1,7 @@
 from urllib.parse import urlencode
 
 from django.contrib import messages
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
 from django.db.models import Avg, Q
 from django.http import Http404
 from django.urls import reverse_lazy
@@ -10,7 +10,7 @@ from django.views.generic import DetailView, ListView, TemplateView, UpdateView
 
 from apps.academico.models import Estudiante, Matricula, Periodo
 
-from .forms import IngresoForm, PerfilContactoForm
+from .forms import CambioContrasenaForm, IngresoForm, PerfilContactoForm
 from .permisos import SoloEstudianteMixin
 
 
@@ -22,6 +22,19 @@ class IngresoView(LoginView):
 
 class SalidaView(LogoutView):
     http_method_names = ['post', 'options']
+
+
+class ContrasenaCambiarView(PasswordChangeView):
+    """Cambio de la contraseña de quien tiene la sesión iniciada (cualquier rol). Exige la contraseña actual."""
+    form_class = CambioContrasenaForm
+    template_name = 'usuarios/contrasena_cambiar.html'
+    success_url = reverse_lazy('dashboard')
+
+    def form_valid(self, form):
+        # PasswordChangeView mantiene la sesión abierta tras el cambio.
+        respuesta = super().form_valid(form)
+        messages.success(self.request, 'Tu contraseña se cambió correctamente.')
+        return respuesta
 
 
 # --- Consulta del estudiante -------------------------------------------------
