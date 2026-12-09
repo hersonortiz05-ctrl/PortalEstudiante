@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Cambiar contraseña · Campus{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">MI CUENTA</p>
+    <h1>Cambiar contraseña</h1>
+    <p class="muted">Por seguridad, escribí primero tu contraseña actual. Después de guardar, tu sesión sigue abierta.</p>
+</div>
+<form method="post" class="card">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="message message--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for campo in form %}
+    <div class="form-group">
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} <span class="required" aria-hidden="true">*</span>{% endif %}</label>
+        {{ campo }}
+    </div>
+    {% if campo.help_text %}<div class="helptext">{{ campo.help_text }}</div>{% endif %}
+    {{ campo.errors }}
+    {% endfor %}
+    <p class="helptext">Los campos con <span class="required" aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios. Nunca compartas tu contraseña.</p>
+    <div class="form-actions">
+        <button class="btn btn--primary">Guardar contraseña</button>
+        <a class="btn" href="{% url 'dashboard' %}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

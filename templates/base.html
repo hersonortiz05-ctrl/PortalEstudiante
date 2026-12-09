@@ -35,6 +35,7 @@
         </nav>
         <div class="navbar account">
             <span>{{ user.username }}</span>
+            {% url 'contrasena_cambiar' as ruta_contrasena %}{% if ruta_contrasena %}<a href="{{ ruta_contrasena }}">Contraseña</a>{% endif %}
             <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn--quiet">Salir ↗</button></form>
         </div>
         {% endif %}
