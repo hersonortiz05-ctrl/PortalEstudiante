@@ -22,6 +22,7 @@
     </div>
     <p class="muted">La carrera y el número de cuenta los administra administración. Podés actualizar tu teléfono y tu dirección.</p>
     <a class="btn btn--primary" href="{% url 'perfil_editar' %}">Editar datos de contacto</a>
+    <a class="btn" href="{% url 'contrasena_cambiar' %}">Cambiar contraseña</a>
 </section>
 {% else %}
 <p class="message message--info">Tu cuenta aún no tiene un perfil de estudiante vinculado. Contactá a administración.</p>
