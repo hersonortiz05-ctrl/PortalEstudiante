@@ -5,7 +5,7 @@ Proyecto integrador de **IIT4013 Desarrollo de Aplicaciones Web** · Universidad
 Aplicación web que reúne en un solo lugar la información académica de cada estudiante (perfil, materias, calificaciones y avisos) y permite a la administración mantenerla. Cada estudiante consulta únicamente sus propios datos. Todos los datos del proyecto son **ficticios**.
 
 - Repositorio: https://github.com/hersonortiz05-ctrl/PortalEstudiante
-- Aplicación publicada: [COMPLETAR: URL de Render]
+- Aplicación publicada: https://portalestudiante.onrender.com
 
 ## Problema y objetivo
 
