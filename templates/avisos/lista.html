@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Avisos · Campus{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">COMUNICADOS ACADÉMICOS</p>
+    <h1>Avisos</h1>
+    <p class="muted">Aquí ves los avisos generales y los de tus cursos.</p>
+</div>
+<form method="get" class="card filters" role="search" aria-label="Buscar avisos">
+    <div class="form-group">
+        <label for="q">Buscar en los avisos</label>
+        <input id="q" name="q" type="search" value="{{ q }}" maxlength="120">
+    </div>
+    <div class="actions">
+        <button class="btn btn--primary">Buscar</button>
+        {% if q %}<a class="btn" href="{% url 'avisos_lista' %}">Limpiar</a>{% endif %}
+    </div>
+</form>
+<section class="card-list" aria-label="Lista de avisos">
+{% for aviso in avisos %}
+    <article class="card">
+        <span class="badge">{% if aviso.curso %}{{ aviso.curso.codigo }}{% else %}General{% endif %}</span>
+        <h2><a href="{% url 'aviso_detalle' aviso.pk %}">{{ aviso.titulo }}</a></h2>
+        <p class="muted">Publicado el {{ aviso.fecha_publicacion|date:"d/m/Y" }}{% if aviso.fecha_fin %} · Vigente hasta el {{ aviso.fecha_fin|date:"d/m/Y" }}{% endif %}</p>
+        <p>{{ aviso.contenido|truncatewords:30 }}</p>
+        <a href="{% url 'aviso_detalle' aviso.pk %}">Leer aviso completo<span class="sr-only">: {{ aviso.titulo }}</span></a>
+    </article>
+{% empty %}
+    <p class="empty">{% if q %}No hay avisos que coincidan con tu búsqueda.{% else %}No hay avisos vigentes por ahora.{% endif %}</p>
+{% endfor %}
+</section>
+{% include 'partials/paginacion.html' %}
+{% endblock %}

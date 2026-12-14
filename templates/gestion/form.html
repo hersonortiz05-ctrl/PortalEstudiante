@@ -1,0 +1,25 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">GESTIÓN</p><h1>{{ titulo }}</h1></div>
+<form method="post" class="card">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="message message--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for campo in form %}
+    {% if campo.field.widget.input_type == 'checkbox' %}
+    <div class="form-group form-group--check">{{ campo }}<label for="{{ campo.id_for_label }}">{{ campo.label }}</label></div>
+    {% else %}
+    <div class="form-group">
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} <span class="required" aria-hidden="true">*</span>{% endif %}</label>
+        {{ campo }}
+    </div>
+    {% endif %}
+    {% if campo.help_text %}<div class="helptext">{{ campo.help_text }}</div>{% endif %}
+    {{ campo.errors }}
+    {% endfor %}
+    <p class="helptext">Los campos con <span class="required" aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+    <div class="form-actions">
+        <button class="btn btn--primary">Guardar</button>
+        <a class="btn" href="{{ url_cancelar }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="page-heading page-heading--actions">
+    <div><p class="eyebrow">GESTIÓN</p><h1>{{ titulo }}</h1></div>
+    <a class="btn btn--primary" href="{{ url_crear }}">Crear aviso</a>
+</div>
+<form method="get" class="card filters" role="search" aria-label="Buscar y filtrar avisos">
+    <div class="form-group">
+        <label for="q">Buscar</label>
+        <input id="q" name="q" type="search" value="{{ q }}" maxlength="120">
+    </div>
+    <div class="form-group">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+            <option value="">Todos los estados</option>
+            {% for valor, etiqueta in estados %}<option value="{{ valor }}"{% if valor == estado_elegido %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="actions">
+        <button class="btn btn--primary">Aplicar</button>
+        {% if q or estado_elegido %}<a class="btn" href="?">Limpiar</a>{% endif %}
+    </div>
+</form>
+<div class="table-container">
+    <table class="table">
+        <caption class="sr-only">{{ titulo }}</caption>
+        <thead><tr>{% for columna in columnas %}<th scope="col">{{ columna }}</th>{% endfor %}<th scope="col">Acciones</th></tr></thead>
+        <tbody>
+        {% for fila in filas %}
+            <tr>
+                {% for valor in fila.valores %}
+                <td>{% if forloop.last %}<span class="badge badge--{% if valor == 'Vigente' %}success{% elif valor == 'Programado' %}info{% elif valor == 'Vencido' %}muted{% else %}warning{% endif %}">{{ valor }}</span>{% else %}{{ valor }}{% endif %}</td>
+                {% endfor %}
+                <td class="table-actions">
+                    <a href="{{ fila.url_editar }}">Editar<span class="sr-only"> {{ fila.valores.0 }}</span></a>
+                    <a href="{{ fila.url_eliminar }}">Eliminar<span class="sr-only"> {{ fila.valores.0 }}</span></a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td class="empty" colspan="{{ columnas|length|add:1 }}">{% if q or estado_elegido %}No hay avisos que coincidan con el filtro.{% else %}Todavía no hay avisos. Usá «Crear aviso» para publicar el primero.{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'partials/paginacion.html' %}
+{% endblock %}

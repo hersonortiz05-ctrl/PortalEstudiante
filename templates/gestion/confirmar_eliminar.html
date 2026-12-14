@@ -1,0 +1,13 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Eliminar · {{ titulo }} · Campus{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">GESTIÓN · {{ titulo|upper }}</p><h1>Confirmar eliminación</h1></div>
+<form method="post" class="card">
+    {% csrf_token %}
+    <p class="message message--warning" role="alert">¿Querés eliminar «{{ objeto }}»? Esta operación no se puede deshacer.</p>
+    <div class="form-actions">
+        <button class="btn btn--primary">Confirmar eliminación</button>
+        <a class="btn" href="{{ url_cancelar }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

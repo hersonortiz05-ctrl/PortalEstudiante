@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Avisos · Campus{% endblock %}
+{% block content %}
+<nav class="navbar" aria-label="Avisos">
+    <a href="{% url 'dashboard' %}">Inicio</a>
+    <a href="{% url 'avisos_lista' %}" aria-current="page">Avisos</a>
+</nav>
+<div class="page-heading">
+    <p class="eyebrow">COMUNICADOS ACADÉMICOS</p>
+    <h1>Avisos</h1>
+    <p class="muted">Aquí ves los avisos generales y los de tus cursos.</p>
+</div>
+<form method="get" class="card section" aria-label="Buscar avisos">
+    <div class="form-group">
+        <label for="q">Buscar en los avisos</label>
+        <input id="q" name="q" value="{{ q }}" maxlength="120">
+    </div>
+    <button class="btn btn--primary">Buscar</button>
+    <a class="btn" href="{% url 'avisos_lista' %}">Limpiar</a>
+</form>
+<section aria-label="Lista de avisos">
+{% for aviso in avisos %}
+    <article class="card section">
+        <span class="badge">{% if aviso.curso %}{{ aviso.curso.codigo }}{% else %}General{% endif %}</span>
+        <h2><a href="{% url 'aviso_detalle' aviso.pk %}">{{ aviso.titulo }}</a></h2>
+        <p class="muted">Publicado el {{ aviso.fecha_publicacion|date:"d/m/Y" }}{% if aviso.fecha_fin %} · Vigente hasta el {{ aviso.fecha_fin|date:"d/m/Y" }}{% endif %}</p>
+        <p>{{ aviso.contenido|truncatewords:30 }}</p>
+        <a href="{% url 'aviso_detalle' aviso.pk %}">Leer aviso completo</a>
+    </article>
+{% empty %}
+    <p class="empty">{% if q %}No hay avisos que coincidan con tu búsqueda.{% else %}No hay avisos vigentes por ahora.{% endif %}</p>
+{% endfor %}
+</section>
+{% if is_paginated %}
+<nav class="navbar" aria-label="Paginación">
+    {% if page_obj.has_previous %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
